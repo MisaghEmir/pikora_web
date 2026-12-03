@@ -111,7 +111,7 @@ export default function PlayerSeat({
   return (
     <div
       data-player-id={player.id}
-      className={`absolute scale-150 z-20 flex scale-125 flex-col items-center ${positionClasses[position]}`}
+      className={`absolute lg:scale-150 z-20 flex  flex-col items-center ${positionClasses[position]}`}
     >
       {/* Dealer */}
       {player.dealer && (
