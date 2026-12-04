@@ -1,6 +1,12 @@
 
 import Link from "next/link";
-import { Spade, Coins, ShoppingBag, UserRound } from "lucide-react";
+import {
+  Spade,
+  Coins,
+  ShoppingBag,
+  UserRound,
+  Download,
+} from "lucide-react";
 import { avatarImages } from "@/utils/assets";
 
 interface HomeHeaderProps {
@@ -40,7 +46,25 @@ export default function HomeHeader({
         </Link>
 
         {/* Actions */}
-        <div className="flex items-center gap-3 md:gap-5">
+        <div className="flex items-center gap-2 md:gap-4">
+          {/* Download App */}
+          <Link
+            href="/download"
+            className="group flex h-11 items-center gap-2 rounded-xl border border-[#d6b66e]/40 bg-[#d6b66e]/10 px-3 text-[#e8ca85] transition duration-300 hover:border-[#d6b66e] hover:bg-[#d6b66e] hover:text-[#17130b] md:px-4"
+            aria-label="Download PIKORA App"
+          >
+            <Download
+              size={18}
+              className="transition-transform group-hover:translate-y-0.5"
+            />
+            <span className="hidden text-xs font-black tracking-wider sm:inline">
+              DOWNLOAD APP
+            </span>
+            <span className="text-xs font-black sm:hidden">
+              APP
+            </span>
+          </Link>
+
           {isLoaded && user && (
             <>
               {/* Chips */}
