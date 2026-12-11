@@ -105,7 +105,14 @@ export default function SettingsPage() {
   if (!loaded) {
     return (
       <main className="flex min-h-screen items-center justify-center bg-[#090B0F]">
-        <div className="h-9 w-9 animate-spin rounded-full border-2 border-[#E6B72B] border-t-transparent" />
+        <h1 className="sr-only">
+          Poker Game Settings – Customize Your Pikora Poker Experience
+        </h1>
+
+        <div
+          className="h-9 w-9 animate-spin rounded-full border-2 border-[#E6B72B] border-t-transparent"
+          aria-label="Loading settings"
+        />
       </main>
     );
   }
