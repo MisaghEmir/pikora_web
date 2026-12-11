@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -104,7 +103,7 @@ const formatTime = (milliseconds: number) => {
 
   return `${String(hours).padStart(2, "0")}:${String(minutes).padStart(
     2,
-    "0"
+    "0",
   )}:${String(seconds).padStart(2, "0")}`;
 };
 
@@ -123,7 +122,7 @@ export default function GiftsPage() {
 
   const [message, setMessage] = useState("");
   const [messageType, setMessageType] = useState<"success" | "error">(
-    "success"
+    "success",
   );
 
   // --------------------------------------------------
@@ -145,7 +144,7 @@ export default function GiftsPage() {
         JSON.stringify({
           ...user,
           chips: newChips,
-        })
+        }),
       );
     } catch (error) {
       console.error("USER UPDATE ERROR:", error);
@@ -175,14 +174,9 @@ export default function GiftsPage() {
         setAvailable(true);
       }
     } catch (error: any) {
-      console.error(
-        "GIFT ERROR:",
-        error?.response?.data || error?.message
-      );
+      console.error("GIFT ERROR:", error?.response?.data || error?.message);
 
-      setMessage(
-        error?.response?.data?.message || "Could not load rewards."
-      );
+      setMessage(error?.response?.data?.message || "Could not load rewards.");
       setMessageType("error");
     }
   }, []);
@@ -242,7 +236,7 @@ export default function GiftsPage() {
     if (!available || claiming) return;
 
     setMessage(
-      "Video ads are temporarily disabled. They will be enabled after the next app build."
+      "Video ads are temporarily disabled. They will be enabled after the next app build.",
     );
     setMessageType("success");
   };
@@ -275,12 +269,10 @@ export default function GiftsPage() {
     } catch (error: any) {
       console.error(
         "SPECIAL GIFT ERROR:",
-        error?.response?.data || error?.message
+        error?.response?.data || error?.message,
       );
 
-      setMessage(
-        error?.response?.data?.message || "Could not open gift."
-      );
+      setMessage(error?.response?.data?.message || "Could not open gift.");
       setMessageType("error");
 
       await loadGift();
@@ -294,16 +286,11 @@ export default function GiftsPage() {
   // --------------------------------------------------
 
   const nextGift = useMemo(
-    () =>
-      GIFTS.find(
-        (gift) => gift.id !== "free" && totalWon < gift.unlockAt
-      ),
-    [totalWon]
+    () => GIFTS.find((gift) => gift.id !== "free" && totalWon < gift.unlockAt),
+    [totalWon],
   );
 
-  const progress = nextGift
-    ? Math.min(totalWon / nextGift.unlockAt, 1)
-    : 1;
+  const progress = nextGift ? Math.min(totalWon / nextGift.unlockAt, 1) : 1;
 
   const progressPercent = Math.round(progress * 100);
 
@@ -315,6 +302,9 @@ export default function GiftsPage() {
     return (
       <main className="flex min-h-screen items-center justify-center bg-[#0A0C10]">
         <div className="flex flex-col items-center gap-4">
+          <h1 className="sr-only">
+            Free Online Poker Rewards and Daily Gifts – Pikora
+          </h1>
           <Loader2 className="h-10 w-10 animate-spin text-[#E6B72B]" />
           <p className="text-xs font-bold tracking-[3px] text-gray-500">
             LOADING REWARDS
@@ -331,7 +321,6 @@ export default function GiftsPage() {
   return (
     <main className="min-h-screen bg-[#0A0C10] text-white">
       <div className="mx-auto max-w-[1250px] px-4 pb-16 sm:px-6 lg:px-8">
-
         {/* HEADER */}
 
         <header className="flex h-[82px] items-center justify-between border-b border-white/[0.05]">
@@ -345,7 +334,7 @@ export default function GiftsPage() {
 
           <div className="text-center">
             <h1 className="text-xl font-black tracking-[3px]">
-              REWARDS
+              Free Poker Rewards
             </h1>
             <p className="mt-1 text-[9px] font-bold tracking-[3px] text-gray-500">
               DAILY GIFTS
@@ -474,9 +463,7 @@ export default function GiftsPage() {
               <p className="text-[9px] font-black tracking-[2px] text-gray-500">
                 YOUR PROGRESS
               </p>
-              <h2 className="mt-1 text-lg font-black">
-                Unlock Better Gifts
-              </h2>
+              <h2 className="mt-1 text-lg font-black">Unlock Better Gifts</h2>
             </div>
 
             <span className="text-2xl font-black text-[#E6B72B]">
@@ -532,15 +519,13 @@ export default function GiftsPage() {
             <p className="text-[9px] font-black tracking-[2px] text-gray-500">
               GIFT COLLECTION
             </p>
-            <h2 className="mt-1 text-lg font-black">
-              Unlock & Collect
-            </h2>
+            <h2 className="mt-1 text-lg font-black">Unlock & Collect</h2>
           </div>
 
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
             {GIFTS.slice(1).map((gift) => {
               const backendGift = specialGifts.find(
-                (item) => item.id === gift.id
+                (item) => item.id === gift.id,
               );
 
               const status = backendGift?.status || "locked";
@@ -549,10 +534,7 @@ export default function GiftsPage() {
               const claimed = status === "claimed";
               const waiting = status === "waiting";
 
-              const distance = Math.max(
-                gift.unlockAt - totalWon,
-                0
-              );
+              const distance = Math.max(gift.unlockAt - totalWon, 0);
 
               return (
                 <button
@@ -563,8 +545,8 @@ export default function GiftsPage() {
                     ready
                       ? "border-[#4CFF9B]/50 bg-[#171D1D] hover:-translate-y-1 hover:border-[#4CFF9B]"
                       : unlocked
-                      ? "border-[#E6B72B]/30 bg-[#17191F]"
-                      : "border-white/[0.07] bg-[#15181F]"
+                        ? "border-[#E6B72B]/30 bg-[#17191F]"
+                        : "border-white/[0.07] bg-[#15181F]"
                   } ${claimed ? "opacity-60" : ""} ${
                     !ready ? "cursor-default" : "cursor-pointer"
                   }`}
@@ -583,8 +565,8 @@ export default function GiftsPage() {
                         ready
                           ? "bg-[#4CFF9B]"
                           : unlocked
-                          ? "bg-[#E6B72B]"
-                          : "bg-gray-600"
+                            ? "bg-[#E6B72B]"
+                            : "bg-gray-600"
                       }`}
                     />
                   </div>
@@ -623,10 +605,7 @@ export default function GiftsPage() {
                     ) : ready ? (
                       <div className="rounded-lg border border-[#4CFF9B]/30 bg-[#4CFF9B]/10 py-2 text-center text-[9px] font-black text-[#4CFF9B]">
                         {claiming ? (
-                          <Loader2
-                            size={13}
-                            className="mx-auto animate-spin"
-                          />
+                          <Loader2 size={13} className="mx-auto animate-spin" />
                         ) : (
                           "🎁 TAP TO COLLECT"
                         )}
@@ -670,12 +649,11 @@ export default function GiftsPage() {
               HOW IT WORKS
             </h3>
             <p className="mt-2 text-xs leading-6 text-gray-500">
-              Win chips in poker games to unlock exclusive rewards.
-              Rewarded videos will be enabled in a future app build.
+              Win chips in poker games to unlock exclusive rewards. Rewarded
+              videos will be enabled in a future app build.
             </p>
           </div>
         </section>
-
       </div>
     </main>
   );

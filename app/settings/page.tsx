@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -36,8 +35,7 @@ const STORAGE_KEY = "pikora_settings";
 export default function SettingsPage() {
   const router = useRouter();
 
-  const [settings, setSettings] =
-    useState<GameSettings>(DEFAULT_SETTINGS);
+  const [settings, setSettings] = useState<GameSettings>(DEFAULT_SETTINGS);
 
   const [loaded, setLoaded] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -69,9 +67,7 @@ export default function SettingsPage() {
   // SAVE SETTINGS
   // ------------------------------------------
 
-  const updateSettings = (
-    changes: Partial<GameSettings>
-  ) => {
+  const updateSettings = (changes: Partial<GameSettings>) => {
     setSettings((current) => {
       const updated = {
         ...current,
@@ -79,10 +75,7 @@ export default function SettingsPage() {
       };
 
       try {
-        localStorage.setItem(
-          STORAGE_KEY,
-          JSON.stringify(updated)
-        );
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
 
         setSaved(true);
         window.setTimeout(() => setSaved(false), 1500);
@@ -100,7 +93,7 @@ export default function SettingsPage() {
 
   const changeVolume = (
     type: "soundVolume" | "musicVolume",
-    amount: number
+    amount: number,
   ) => {
     const current = settings[type];
 
@@ -120,7 +113,6 @@ export default function SettingsPage() {
   return (
     <main className="min-h-screen bg-[#090B0F] px-4 pb-16 text-white sm:px-6">
       <div className="mx-auto max-w-3xl">
-
         {/* HEADER */}
 
         <header className="relative flex h-[90px] items-center justify-center">
@@ -134,7 +126,7 @@ export default function SettingsPage() {
 
           <div className="text-center">
             <h1 className="text-xl font-black tracking-[3px]">
-              SETTINGS
+              Poker Game Settings
             </h1>
             <p className="mt-1 text-[9px] font-bold tracking-[2px] text-gray-600">
               CUSTOMIZE YOUR GAME
@@ -171,17 +163,11 @@ export default function SettingsPage() {
           <div className="flex min-h-[76px] items-center justify-between border-t border-[#20262F] py-3">
             <div className="flex items-center gap-3">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E6B72B]/10 text-[#E6B72B]">
-                {settings.sound ? (
-                  <Volume2 size={19} />
-                ) : (
-                  <VolumeX size={19} />
-                )}
+                {settings.sound ? <Volume2 size={19} /> : <VolumeX size={19} />}
               </div>
 
               <div>
-                <h3 className="text-sm font-extrabold text-gray-100">
-                  Sound
-                </h3>
+                <h3 className="text-sm font-extrabold text-gray-100">Sound</h3>
                 <p className="mt-1 text-[11px] text-gray-500">
                   Game sound effects
                 </p>
@@ -190,9 +176,7 @@ export default function SettingsPage() {
 
             <Toggle
               checked={settings.sound}
-              onChange={(value) =>
-                updateSettings({ sound: value })
-              }
+              onChange={(value) => updateSettings({ sound: value })}
             />
           </div>
 
@@ -208,17 +192,13 @@ export default function SettingsPage() {
                 <h3 className="text-sm font-extrabold text-gray-100">
                   Vibration
                 </h3>
-                <p className="mt-1 text-[11px] text-gray-500">
-                  Game vibration
-                </p>
+                <p className="mt-1 text-[11px] text-gray-500">Game vibration</p>
               </div>
             </div>
 
             <Toggle
               checked={settings.vibration}
-              onChange={(value) =>
-                updateSettings({ vibration: value })
-              }
+              onChange={(value) => updateSettings({ vibration: value })}
             />
           </div>
         </section>
@@ -228,10 +208,7 @@ export default function SettingsPage() {
         <section className="overflow-hidden rounded-[18px] border border-[#20262F] bg-[#11151B] px-4">
           <div className="pb-3 pt-5">
             <div className="flex items-center gap-2">
-              <SlidersHorizontal
-                size={15}
-                className="text-[#E6B72B]"
-              />
+              <SlidersHorizontal size={15} className="text-[#E6B72B]" />
               <h2 className="text-xs font-black tracking-[2px] text-[#E6B72B]">
                 VOLUME
               </h2>
@@ -245,15 +222,9 @@ export default function SettingsPage() {
             icon={<Volume2 size={18} />}
             value={settings.soundVolume}
             enabled={settings.sound}
-            onDecrease={() =>
-              changeVolume("soundVolume", -10)
-            }
-            onIncrease={() =>
-              changeVolume("soundVolume", 10)
-            }
-            onChange={(value) =>
-              updateSettings({ soundVolume: value })
-            }
+            onDecrease={() => changeVolume("soundVolume", -10)}
+            onIncrease={() => changeVolume("soundVolume", 10)}
+            onChange={(value) => updateSettings({ soundVolume: value })}
           />
 
           {/* MUSIC VOLUME - CURRENTLY DISABLED */}
@@ -284,7 +255,6 @@ export default function SettingsPage() {
             Your game preferences are saved automatically on this device.
           </p>
         </div>
-
       </div>
     </main>
   );
@@ -346,9 +316,7 @@ function VolumeControl({
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
           <span className="text-[#E6B72B]">{icon}</span>
-          <h3 className="text-sm font-extrabold text-gray-100">
-            {title}
-          </h3>
+          <h3 className="text-sm font-extrabold text-gray-100">{title}</h3>
         </div>
 
         <span className="text-sm font-black tabular-nums text-[#4CFF9B]">
@@ -374,9 +342,7 @@ function VolumeControl({
           step={1}
           value={value}
           disabled={!enabled}
-          onChange={(event) =>
-            onChange(Number(event.target.value))
-          }
+          onChange={(event) => onChange(Number(event.target.value))}
           className="h-1.5 min-w-0 flex-1 cursor-pointer appearance-none rounded-full disabled:cursor-not-allowed disabled:opacity-30"
           style={{
             background: `linear-gradient(to right, #4CFF9B ${value}%, #292F38 ${value}%)`,

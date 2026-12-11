@@ -29,7 +29,7 @@ const cardItems: ShopItem[] = [
   {
     id: "gold",
     name: "Gold",
-    image: "/images/cards/card/black.png",
+    image: "/images/cards/card/gold.png",
     price: 10000,
     unlocked: false,
     selected: false,

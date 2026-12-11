@@ -1268,6 +1268,10 @@ function BotPageContent() {
 export default function BotPage() {
   return (
     <GameSoundsProvider>
+      <h1 className="sr-only">
+        Play Free Online Poker Against Bots – Pikora
+      </h1>
+
       <Suspense
         fallback={
           <main className="flex min-h-[100dvh] items-center justify-center bg-[#080b09] text-white">
