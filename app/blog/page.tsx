@@ -1,11 +1,15 @@
+
 import type { Metadata } from "next";
 import Link from "next/link";
 import { blogPosts } from "@/lib/blogPosts";
 
 export const metadata: Metadata = {
-  title: "Poker Blog | Guides, Rules & Strategies | PIKORA",
+  title: "Poker Blog | Guides, Rules & Strategies",
   description:
-    "Explore poker guides, Texas Hold'em rules, poker hand rankings, beginner strategies, and helpful tips from PIKORA.",
+    "Explore poker guides, Texas Hold'em rules, poker hand rankings, beginner strategies, and practical tips to improve your poker knowledge with PIKORA.",
+  alternates: {
+    canonical: "/blog",
+  },
 };
 
 export default function BlogPage() {
@@ -26,6 +30,9 @@ export default function BlogPage() {
           <p className="max-w-2xl mx-auto mt-6 text-white/55 text-lg leading-8">
             Discover poker rules, hand rankings, beginner guides, and
             strategies to help you understand and enjoy the game.
+            Whether you are learning your first poker rules or looking
+            to improve your decisions, our articles provide clear
+            explanations and practical information for every level.
           </p>
         </div>
       </section>
@@ -93,6 +100,72 @@ export default function BlogPage() {
         </div>
       </section>
 
+      <section className="max-w-6xl mx-auto px-6 pb-12">
+        <div className="grid md:grid-cols-2 gap-6">
+          <article className="rounded-2xl border border-white/10 bg-[#1A1D24] p-7">
+            <h2 className="text-xl font-bold text-[#E6B72B]">
+              Learn Texas Hold'em Rules
+            </h2>
+
+            <p className="text-white/55 leading-8 mt-4 text-sm">
+              Texas Hold'em is played with two private cards and five
+              community cards. A hand moves through the pre-flop,
+              flop, turn, river, and showdown stages. Learning when
+              to check, call, raise, or fold is an important first
+              step for anyone starting to play poker. Our beginner
+              guides explain these stages and common actions in
+              straightforward language.
+            </p>
+          </article>
+
+          <article className="rounded-2xl border border-white/10 bg-[#1A1D24] p-7">
+            <h2 className="text-xl font-bold text-[#E6B72B]">
+              Understand Poker Hand Rankings
+            </h2>
+
+            <p className="text-white/55 leading-8 mt-4 text-sm">
+              Knowing which poker hands are stronger helps you
+              understand the showdown. From a Royal Flush and
+              Straight Flush to Four of a Kind, Full House, pairs,
+              and High Card, each combination has a specific rank.
+              You can explore examples and learn how kickers and
+              matching cards determine the winner when hands have
+              the same category.
+            </p>
+          </article>
+
+          <article className="rounded-2xl border border-white/10 bg-[#1A1D24] p-7">
+            <h2 className="text-xl font-bold text-[#E6B72B]">
+              Improve Your Poker Strategy
+            </h2>
+
+            <p className="text-white/55 leading-8 mt-4 text-sm">
+              Poker strategy involves more than having good cards.
+              Your position, starting hands, community cards, and
+              opponents' actions can all influence a decision.
+              Beginner strategy articles introduce these concepts
+              and explain why patience and thoughtful decisions
+              matter during a game.
+            </p>
+          </article>
+
+          <article className="rounded-2xl border border-white/10 bg-[#1A1D24] p-7">
+            <h2 className="text-xl font-bold text-[#E6B72B]">
+              Build Your Poker Vocabulary
+            </h2>
+
+            <p className="text-white/55 leading-8 mt-4 text-sm">
+              Understanding common poker terms makes it easier to
+              follow a game. Learn the meaning of blinds, dealer
+              button, pot, call, raise, fold, flop, turn, river,
+              and showdown. Knowing this vocabulary helps new
+              players understand table conversations and follow
+              each stage of a Texas Hold'em hand.
+            </p>
+          </article>
+        </div>
+      </section>
+
       <section className="max-w-6xl mx-auto px-6 pb-20">
         <div className="rounded-3xl border border-white/10 bg-[#1A1D24] p-8 md:p-12 text-center">
           <p className="text-[#E6B72B] text-sm font-bold uppercase tracking-widest">
@@ -105,7 +178,9 @@ export default function BlogPage() {
 
           <p className="text-white/50 mt-4 max-w-xl mx-auto leading-7">
             Put your poker knowledge into practice and enjoy a game
-            against bots on PIKORA.
+            against bots on PIKORA. Practice recognizing hand
+            combinations, follow the betting rounds, and become
+            more familiar with the flow of Texas Hold'em.
           </p>
 
           <Link
@@ -118,7 +193,7 @@ export default function BlogPage() {
       </section>
 
       <footer className="border-t border-white/5 py-7 text-center text-white/30 text-sm">
-      © 2026 PIKORA. All rights reserved.
+        © 2026 PIKORA. All rights reserved.
       </footer>
     </main>
   );
